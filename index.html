@@ -104,7 +104,9 @@
 
         .gallery { background: var(--bg-white); }
         .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-        .gallery-item { border-radius: 16px; overflow: hidden; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 4rem; transition: transform .4s, box-shadow .4s; cursor: pointer; position: relative; }
+        .gallery-item { border-radius: 16px; overflow: hidden; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; transition: transform .4s, box-shadow .4s; cursor: pointer; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+        .gallery-item:hover img { transform: scale(1.08); }
         .gallery-item:hover { transform: scale(1.04); box-shadow: var(--shadow); }
         .gallery-item:nth-child(1) { background: linear-gradient(135deg, #fde8d6, #f5cba7); }
         .gallery-item:nth-child(2) { background: linear-gradient(135deg, #d5f0e8, #b8dfd4); }
@@ -134,7 +136,17 @@
         .cta-info { display: flex; justify-content: center; gap: 48px; margin-top: 48px; flex-wrap: wrap; }
         .cta-info-item { display: flex; align-items: center; gap: 10px; font-size: .95rem; opacity: .9; }
 
-        footer { background: var(--text-dark); color: rgba(255,255,255,.7); padding: 48px 0 24px; }
+        .map-section { background: var(--bg-white); padding: 80px 0; }
+        .map-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+        .map-info h2 { font-size: 2rem; font-weight: 700; margin-bottom: 12px; }
+        .map-info h2 span { color: var(--primary); }
+        .map-info p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 24px; line-height: 1.7; }
+        .map-info-item { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-size: .95rem; color: var(--text-dark); }
+        .map-info-item .icon { font-size: 1.3rem; width: 36px; height: 36px; background: var(--bg-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .map-container { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4/3; }
+        .map-container iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .map-badge { display: inline-block; background: var(--primary); color: #fff; padding: 4px 16px; border-radius: 20px; font-size: .8rem; font-weight: 600; margin-bottom: 16px; }
+                footer { background: var(--text-dark); color: rgba(255,255,255,.7); padding: 48px 0 24px; }
         footer .container { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
         footer h4 { color: #fff; margin-bottom: 16px; font-size: 1rem; }
         footer p, footer li { font-size: .9rem; line-height: 1.8; }
@@ -147,16 +159,41 @@
             .services-grid { grid-template-columns: repeat(2, 1fr); }
             .gallery-grid { grid-template-columns: repeat(2, 1fr); }
             .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+            .map-wrapper { gap: 32px; }
             footer .container { grid-template-columns: repeat(2, 1fr); }
         }
         @media (max-width: 768px) {
-            .hamburger { display: flex; }
+            .hamburger { display: flex; z-index: 1002; }
+            .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+            .hamburger.active span:nth-child(2) { opacity: 0; }
+            .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
             .nav-links {
-                position: fixed; top: 72px; left: 0; right: 0; background: rgba(255,255,255,.97);
-                backdrop-filter: blur(16px); flex-direction: column; padding: 24px; gap: 20px;
-                box-shadow: 0 8px 24px rgba(0,0,0,.06); transform: translateY(-120%); transition: transform .35s ease;
+                position: fixed; top: 0; right: 0; bottom: 0; width: 280px;
+                background: var(--bg-white); flex-direction: column; padding: 96px 32px 32px; gap: 8px;
+                box-shadow: -8px 0 32px rgba(0,0,0,.1);
+                transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+                z-index: 1001; overflow-y: auto;
             }
-            .nav-links.active { transform: translateY(0); }
+            .nav-links.active { transform: translateX(0); }
+            .nav-links li { width: 100%; }
+            .nav-links a {
+                display: block; padding: 14px 20px; font-size: 1.05rem;
+                border-radius: 12px; transition: background .25s;
+            }
+            .nav-links a:hover { background: var(--bg-light); }
+            .nav-links .nav-cta {
+                margin-top: 16px; text-align: center;
+                padding: 14px 20px;
+            }
+            .sidebar-overlay {
+                position: fixed; inset: 0; background: rgba(0,0,0,.4);
+                opacity: 0; pointer-events: none;
+                transition: opacity .35s ease; z-index: 1000;
+                backdrop-filter: blur(2px);
+            }
+            .sidebar-overlay.active {
+                opacity: 1; pointer-events: auto;
+            }
             .hero .container { grid-template-columns: 1fr; text-align: center; }
             .hero p { margin: 0 auto 36px; }
             .hero-btns { justify-content: center; }
@@ -169,6 +206,8 @@
             .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
             .cta h2 { font-size: 2rem; }
             .cta-info { flex-direction: column; gap: 16px; align-items: center; }
+            .map-wrapper { grid-template-columns: 1fr; gap: 32px; }
+            .map-container { aspect-ratio: 16/10; }
             footer .container { grid-template-columns: 1fr; text-align: center; }
         }
     </style>
@@ -186,6 +225,7 @@
             <button class="hamburger" id="hamburger" aria-label="菜单"><span></span><span></span><span></span></button>
         </div>
     </nav>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <section class="hero" id="home">
         <div class="container">
@@ -242,14 +282,14 @@
             <h2 class="section-title">萌宠 <span>剪影</span></h2>
             <p class="section-sub">每一只毛孩子在这里都能焕然一新</p>
             <div class="gallery-grid">
-                <div class="gallery-item">🐩<span class="gallery-tag">贵宾 · 泰迪</span></div>
-                <div class="gallery-item">🐕<span class="gallery-tag">金毛 · 沐浴</span></div>
-                <div class="gallery-item">🐈<span class="gallery-tag">布偶 · 护理</span></div>
-                <div class="gallery-item">🦮<span class="gallery-tag">柯基 · 修剪</span></div>
-                <div class="gallery-item">🐈‍⬛<span class="gallery-tag">英短 · Spa</span></div>
-                <div class="gallery-item">🐶<span class="gallery-tag">哈士奇 · 洗护</span></div>
-                <div class="gallery-item">🐩<span class="gallery-tag">比熊 · 造型</span></div>
-                <div class="gallery-item">🐕<span class="gallery-tag">萨摩耶 · 护理</span></div>
+                <div class="gallery-item"><img src="https://loremflickr.com/400/400/poodle?lock=1" alt="贵宾 · 泰迪" loading="lazy"><span class="gallery-tag">贵宾 · 泰迪</span></div>
+                <div class="gallery-item"><img src="https://loremflickr.com/400/400/golden,retriever?lock=2" alt="金毛 · 沐浴" loading="lazy"><span class="gallery-tag">金毛 · 沐浴</span></div>
+                <div class="gallery-item"><img src="https://loremflickr.com/400/400/ragdoll,cat?lock=3" alt="布偶 · 护理" loading="lazy"><span class="gallery-tag">布偶 · 护理</span></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1505628346881-b72b27e84530?w=400&h=400&fit=crop&crop=faces" alt="柯基 · 修剪" loading="lazy"><span class="gallery-tag">柯基 · 修剪</span></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=400&h=400&fit=crop&crop=faces" alt="英短 · Spa" loading="lazy"><span class="gallery-tag">英短 · Spa</span></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=400&fit=crop&crop=faces" alt="哈士奇 · 洗护" loading="lazy"><span class="gallery-tag">哈士奇 · 洗护</span></div>
+                <div class="gallery-item"><img src="https://loremflickr.com/400/400/bichon?lock=4" alt="比熊 · 造型" loading="lazy"><span class="gallery-tag">比熊 · 造型</span></div>
+                <div class="gallery-item"><img src="https://loremflickr.com/400/400/samoyed?lock=5" alt="萨摩耶 · 护理" loading="lazy"><span class="gallery-tag">萨摩耶 · 护理</span></div>
             </div>
         </div>
     </section>
@@ -291,6 +331,28 @@
         </div>
     </section>
 
+    </section>
+
+    <section class="map-section" id="map">
+        <div class="container">
+            <div class="map-wrapper">
+                <div class="map-info">
+                    <span class="map-badge">&#x1F4CD; 店铺位置</span>
+                    <h2>来找我们 <span>玩</span> &#x1F43E;</h2>
+                    <p>爪爪宠物洗护位于朝阳区宠物大道，交通便利，三公里内免费接送毛孩子。</p>
+                    <div class="map-info-item"><span class="icon">&#x1F4CD;</span><div><strong>店铺地址</strong><br>北京市朝阳区宠物大道 88 号</div></div>
+                    <div class="map-info-item"><span class="icon">&#x1F550;</span><div><strong>营业时间</strong><br>每日 09:00 – 20:00</div></div>
+                    <div class="map-info-item"><span class="icon">&#x1F697;</span><div><strong>免费接送</strong><br>三公里内免费接送，提前预约即可</div></div>
+                </div>
+                <div class="map-container">
+                    <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=116.43%2C39.91%2C116.46%2C39.93&amp;layer=mapnik&amp;marker=39.9219%2C116.4435" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+
     <footer>
         <div class="container">
             <div><h4 style="display:flex;align-items:center;gap:8px">🐾 爪爪宠物洗护</h4><p>用心对待每一只毛孩子，让洗护成为享受。<br>十年品牌，值得信赖。</p></div>
@@ -304,9 +366,25 @@
     <script>
         const hamburger = document.getElementById("hamburger");
         const navLinks = document.getElementById("navLinks");
-        hamburger.addEventListener("click", () => navLinks.classList.toggle("active"));
-        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => navLinks.classList.remove("active")));
-        document.addEventListener("scroll", () => navLinks.classList.remove("active"));
+        const overlay = document.getElementById("sidebarOverlay");
+
+        function toggleSidebar(open) {
+            navLinks.classList.toggle("active", open);
+            hamburger.classList.toggle("active", open);
+            overlay.classList.toggle("active", open);
+            document.body.style.overflow = open ? "hidden" : "";
+        }
+
+        hamburger.addEventListener("click", () => {
+            const isOpen = navLinks.classList.contains("active");
+            toggleSidebar(!isOpen);
+        });
+
+        overlay.addEventListener("click", () => toggleSidebar(false));
+
+        navLinks.querySelectorAll("a").forEach(link =>
+            link.addEventListener("click", () => toggleSidebar(false))
+        );
     </script>
 </body>
 </html>
